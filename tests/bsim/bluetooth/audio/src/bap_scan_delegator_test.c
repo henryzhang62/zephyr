@@ -902,6 +902,13 @@ static void test_main_server_sync_client_rem(void)
 	LOG_INF("Waiting for flag_pa_synced");
 	WAIT_FOR_FLAG(flag_pa_synced);
 
+	/* The Host may restart the scan, which would then report the broadcast source again */
+	err = bt_le_scan_stop();
+	if (err != 0) {
+		FAIL("Could not stop scan (%d)\n", err);
+		return;
+	}
+
 	/* Add PAs as receive state sources */
 	add_all_sources();
 
@@ -950,6 +957,13 @@ static void test_main_server_sync_server_rem(void)
 	/* Wait for PA to sync */
 	LOG_INF("Waiting for flag_pa_synced");
 	WAIT_FOR_FLAG(flag_pa_synced);
+
+	/* The Host may restart the scan, which would then report the broadcast source again */
+	err = bt_le_scan_stop();
+	if (err != 0) {
+		FAIL("Could not stop scan (%d)\n", err);
+		return;
+	}
 
 	/* Add PAs as receive state sources */
 	add_all_sources();
