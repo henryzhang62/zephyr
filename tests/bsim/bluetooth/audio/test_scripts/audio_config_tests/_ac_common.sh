@@ -33,7 +33,7 @@ function Execute_ac() {
     ac_ini_name=${ac_ini_name}_${ac_config}
 
     Execute ${BSIM_EXE} -v=${VERBOSITY_LEVEL} -s=${sim_id} -d=0 -testid=${ac_ini_name} \
-        -RealEncryption=1 -rs=23 -D=${ac_device_count} \
+        -RealEncryption=1 -rs=29 -D=${ac_device_count} \
         -argstest ${ac_tx_preset_arg} ${ac_rx_preset_arg}
 
     for i in $(seq 1 $ac_acc_cnt); do
